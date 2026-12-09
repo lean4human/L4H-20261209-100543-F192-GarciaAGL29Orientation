@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Type zero is its own inverse. The remaining two types are inverse to one another, and all three generators are distinct and nonidentity for each allowed multiplier.",
+      "clause": "affine-base",
+      "conclusion": "garciaGenerator gives the involution, the generator with translation one, and its inverse. garciaBase records exactly right multiplication by those types in a simple graph.",
+      "definitions": "garciaScalarAction multiplies the translation coordinate by the unit. In multiplier-first notation, semidirect multiplication is therefore (x,y)(z,w) = (xz,xw+y).",
+      "dependencies": "The correspondence uses Mathlib's ZMod units, SemidirectProduct and SimpleGraph.mulCayley. The fixed dossier supplies the normalized generating pairs.",
+      "hypotheses": "The target sets p to the prime 29 and requires membership in the four-element multiplier set. Each listed multiplier is nonzero modulo 29, so garciaMultiplier takes its unit branch.",
+      "nonvacuity": "There are 28 choices of unit and 29 translations, for 812 vertices. A search through connected normalized bases finds four with girth 14.",
+      "quantifiers": "The graph is defined on every affine pair for each of the four allowed multipliers, with all three incident edge types available at every vertex.",
+      "scope_and_credit": "Garcia gives the order-812 AGL instance and the generating type in §5. The explicitly normalized multipliers come from the fixed TrureTuring dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every internal edge has distinct endpoints, and the adjacency predicate accepts both orders of each listed edge. The three attachment labels are distinct.",
+      "clause": "gadget",
+      "conclusion": "The label map sends port indices 0, 1, and 2 to 14, 7, and 0, respectively. These vertices are z, u_B, and u_A as in the manuscript.",
+      "definitions": "The nine listed H₇ edges use labels 0 through 6 in the manuscript order u,v,w,a,b,c,d. A shift by 7 yields the second copy.",
+      "dependencies": "Witnesses for symmetry and looplessness use the explicit edge list in Target.lean. The source list and port names appear on p. 4.",
+      "hypotheses": "The two copies use disjoint label sets and z has label 14. The only added edges are (1,8), (2,14), and (14,9).",
+      "nonvacuity": "The construction has two seven-vertex copies and a new vertex, with 21 internal edges. Each attachment has degree two before the external edge is added.",
+      "quantifiers": "The same fixed gadget is used at every base vertex. Its edge relation applies to any pair of labels in Fin 15.",
+      "scope_and_credit": "Garcia describes these as the gadgets used by Exoo in §3. The frozen definitions retain the precise edge and attachment labels given there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same port cannot receive two incident types at a vertex because tau is injective. Two endpoints of an edge may choose their port labels independently.",
+      "clause": "compatible-assignments",
+      "conclusion": "Each compatible pair assigns the distinguished type to u and sends the two other types to v and w, allowing either order independently at every vertex.",
+      "definitions": "Sigma takes values in Fin 3 for the distinguished incident type. Tau returns a Fin 3 equivalence at each base vertex, so all three ports are assigned bijectively.",
+      "dependencies": "This correspondence uses the ordering of the three generator types and the indexing of the ports. The Lean equivalence supplies bijectivity directly.",
+      "hypotheses": "The allowed multiplier satisfies finset membership, and tau x applied to sigma x must be port index 0 at each vertex.",
+      "nonvacuity": "For any allowed multiplier the constant zero choice of sigma and the identity permutation at every vertex satisfy the compatibility equation.",
+      "quantifiers": "The existential choice of a multiplier precedes existential choices of sigma and tau on the full base. The compatibility equation then holds at every vertex.",
+      "scope_and_credit": "Definition 3.1 prescribes a bijection at each vertex, and Garcia's appendix states the H₁₅ symmetry exchanging v and w. The target retains both local choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inverse type map is 0 to 0, 1 to 2, and 2 to 1. Reversing the endpoints preserves the relation and fromRel forms an undirected simple graph.",
+      "clause": "replacement",
+      "conclusion": "The external edge runs from tau at x evaluated at j to tau at y evaluated at the inverse type. This is exactly the gluing in the frozen manuscript.",
+      "definitions": "The first branch keeps all internal gadget edges at equal base coordinate. The second follows a base edge and specifies the indicated ports at both endpoints.",
+      "dependencies": "The gluing depends on the simple affine base, inverse generator types, the local gadget adjacency, and the port bijections. It uses no cycle length assumptions.",
+      "hypotheses": "For an external edge, y's base coordinate is obtained by right multiplication by type j, and the reverse step uses garciaInverseType j.",
+      "nonvacuity": "The generator types give three distinct neighbors at each base vertex. Each local port is reached by exactly one type for any allowed bijection.",
+      "quantifiers": "Vertices range over all pairs of a base vertex and a gadget label. For external adjacency the edge type is selected by an existential over Fin 3.",
+      "scope_and_credit": "This is Garcia's replacement rule from Definition 3.1 applied at both endpoints of every base edge. The particular gadget is the H₁₅ described after Lemma 3.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A closed walk that repeats an interior vertex does not count as a simple cycle. Every simple 64-cycle has a starting vertex and hence falls within the universal test.",
+      "clause": "cycle-avoidance",
+      "conclusion": "Every simple cycle must have length different from 64. This is the positive existential question, so a disproof must rule out every compatible assignment on each of the four bases.",
+      "definitions": "Mathlib's Walk.IsCycle recognizes simple cycles in the undirected graph. Walk.length counts traversed edges, so the comparison with 64 uses the source notion of length.",
+      "dependencies": "The fixed proposition uses Mathlib's simple graph walks and the literal replacement relation. Garcia's Lemma 3.2 relates a simple base cycle to its expansion lengths.",
+      "hypotheses": "The closed walk is taken in the graph produced by the chosen multiplier and port bijections. The length restriction is conditioned on IsCycle.",
+      "nonvacuity": "The replacement graph has 812 times 15 vertices. Compatible assignments exist and the test is sensitive to cycles formed across the copies.",
+      "quantifiers": "Once a, sigma, and tau are chosen, the final condition ranges over all replacement vertices and all closed walks with that vertex as their common endpoint.",
+      "scope_and_credit": "Garcia asks about avoiding 64 in this orientation instance. The later TrureTuring refutation is associated with the negation of this claim on these bases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c832dc017b3b2dc56f04d5804031665b6ef248204af0fb77bc78deecf306fbe9",
+  "repository": "lean4human/L4H-20261209-100543-F192-GarciaAGL29Orientation",
+  "reviewer_operation": "site-review-CkF9OTRmFijxyYoCeEY0aVhQWj3tvW9G2IjEvftqdvg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen mathematical statement is accounted for by the affine base, the internal H₇ and H₁₅ edges and attachments, compatible per-vertex assignments, the exact gluing along every base edge, and the absence of simple 64-cycles. Garcia's §3 Definition 3.1 and H₁₅ construction supply the replacement, while the final paragraph of §5 identifies the order-812 instance left open. Conjugation normalizes the generating pairs to the stated form, and enumerating connected normalized bases yields exactly the four listed girth-14 multipliers. The target keeps the positive existential direction of the open orientation question.",
+  "source_digest": "d3d8f0b533af1bedd47cac8a306c7e978e510a70f7242022aa7507daa28d192d",
+  "target_id": "proposition"
+}
