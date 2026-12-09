@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-100543-F192-GarciaAGL29Orientation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $V=\\operatorname{AGL}(1,29)$ be the group of pairs $(x,y)$ with $x\\in(\\mathbb Z/29\\mathbb Z)^\\times$ and $y\\in\\mathbb Z/29\\mathbb Z$, with multiplication $(x,y)(z,w)=(xz,xw+y)$. For each $a\\in\\{3,8,10,11\\}$, set $t=(-1,0)$, $g=(a,1)$ and $r=g^{-1}$. The cubic base graph on $V$ has edges $\\{x,xs\\}$ for $s\\in\\{t,g,r\\}$.\n\nDoes there exist a multiplier $a$ in this set, together with a choice of incident edge type $\\sigma(x)\\in\\{t,g,r\\}$ at every base vertex $x$ and a bijection $\\tau_x:\\{t,g,r\\}\\to\\{u,v,w\\}$ at every $x$ satisfying $\\tau_x(\\sigma(x))=u$, such that the $H_{15}$ replacement described below contains no simple cycle of length $64$?",
+          "title": "Can Garcia’s AGL(1,29) orientations avoid 64-cycles in the H₁₅ replacement?",
+          "value": "On these girth-14 bases, avoiding 64-cycles is the remaining condition for the 12,180-vertex H₁₅ construction to give the proposed upper bound on f(6), the least order of a cubic graph with no cycle of length 4, 8, 16, 32 or 64."
+        },
+        "zh": {
+          "statement": "令 $V=\\operatorname{AGL}(1,29)$ 为由二元组 $(x,y)$ 构成的仿射群，其中 $x\\in(\\mathbb Z/29\\mathbb Z)^\\times$、$y\\in\\mathbb Z/29\\mathbb Z$，乘法为 $(x,y)(z,w)=(xz,xw+y)$。对每个 $a\\in\\{3,8,10,11\\}$，令 $t=(-1,0)$、$g=(a,1)$、$r=g^{-1}$。以 $V$ 为顶点集的三正则基图包含所有形如 $\\{x,xs\\}$ 的边，其中 $s\\in\\{t,g,r\\}$。\n\n能否从这四个值中选取一个乘子 $a$，并在每个基图顶点 $x$ 选定一类关联边 $\\sigma(x)\\in\\{t,g,r\\}$ 及一个双射 $\\tau_x:\\{t,g,r\\}\\to\\{u,v,w\\}$，使得 $\\tau_x(\\sigma(x))=u$，且按下述规则构成的 $H_{15}$ 替换图没有长度为 $64$ 的简单圈？",
+          "title": "Garcia 的 AGL(1,29) 定向问题：H₁₅ 替换图能否避开 64 圈？",
+          "value": "对于这些围长为 14 的基图，避开 64 圈是让这个 12,180 顶点的 H₁₅ 替换构造给出所提议的 f(6) 上界的最后一个条件。f(6) 是不含长度为 4、8、16、32 或 64 的圈的三正则图的最小阶数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Garcia"
+        ],
+        "locator": "§5, p. 7, final paragraph (the order-812 AGL(1,29) instance; “We leave them open”). See §3, p. 4, Definition 3.1 and the H₁₅ construction.",
+        "path": "README.md",
+        "prior_credit": "Garcia described the H₁₅ replacement, derived the counting obstruction in Lemma 5.2 and reported that the order-812 instance passes that test. TrureTuring’s ErdosGyarfasGarciaOrientation.result refutes the existence assertion for the four explicit normalized multipliers. Two families of translated 14-cycles force a simple 64-cycle for every compatible port assignment.",
+        "revision": "d454d84c774e8235565e063c347a7f8603b08d72",
+        "sha256": "d3d8f0b533af1bedd47cac8a306c7e978e510a70f7242022aa7507daa28d192d"
+      },
+      "state": "preparing",
+      "target_digest": "eca55970bc42b3895e40b9c1bb77481047c6d31ed8434b710a5c8bc16042894b"
+    }
+  }
 }
