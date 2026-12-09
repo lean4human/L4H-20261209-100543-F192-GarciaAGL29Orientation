@@ -24,6 +24,30 @@
           "value": "对于这些围长为 14 的基图，避开 64 圈是让这个 12,180 顶点的 H₁₅ 替换构造给出所提议的 f(6) 上界的最后一个条件。f(6) 是不含长度为 4、8、16、32 或 64 的圈的三正则图的最小阶数。"
         }
       },
+      "review": {
+        "boundary_cases": "The involution type is self-inverse and generator types 1 and 2 exchange at the opposite endpoint. The graph is simple, the local labels for u, v, w are distinct, and closed walks count only when Walk.IsCycle holds.",
+        "correspondence": {
+          "conclusion": "There is one joint choice of multiplier and compatible assignments for which every simple cycle in the replacement has length different from 64.",
+          "correspondence": "The coordinates of the Lean semidirect product list the translation before the multiplier. Numbering edge types t, g, g⁻¹ by 0, 1, 2 and ports u, v, w by 0, 1, 2 sends each manuscript quantifier and graph operation to its Lean counterpart.",
+          "definitions": "The Lean target uses the affine semidirect product over ZMod 29, the three right generator types, the literal 15-vertex gadget and reverse edge types at the far endpoint of each base edge.",
+          "hypotheses": "The multiplier belongs to {3, 8, 10, 11}. Each base vertex independently chooses an incident edge type and a port permutation sending that type to the distinguished port u.",
+          "reviewer": "site-review-CkF9OTRmFijxyYoCeEY0aVhQWj3tvW9G2IjEvftqdvg",
+          "scope": "This is Garcia's normalized p = 29 orientation instance. The four bases are the full girth-14 family of the stated generating type at p = 29. The general conjecture and the p = 31 and p = 37 orientation instances are separate problems.",
+          "source_statement": "The frozen manuscript asks whether one of four normalized order-812 bases has a compatible H₁₅ replacement containing no simple 64-cycle. Garcia identifies the order-812 instance at the end of §5 and explicitly leaves it open."
+        },
+        "dependencies": "The source definitions are given by arXiv:2609.04686v1, §3 Definition 3.1 and the construction on p. 4, with the orientation instance in §5, p. 7. Target.lean imports Mathlib and defines the target without an upstream refutation dependency.",
+        "domains": "The base has 29 translations and 28 units. At each base vertex the incident types and port labels each have three elements. Replacement vertices are pairs of a base vertex and one of 15 gadget labels.",
+        "evidence": {
+          "audit_sha256": "0e453d848e37e32cd50e6c74de6857981799903996033cc47f55becc6b7c60c6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c832dc017b3b2dc56f04d5804031665b6ef248204af0fb77bc78deecf306fbe9"
+        },
+        "nonvacuity": "The four-element multiplier set contains 3. Every base vertex admits sigma equal to zero and tau equal to the identity, so compatibility itself has a witness before the cycle condition is imposed.",
+        "preparer": "site-publication-d454d84c774e8235565e063c347a7f8603b08d72",
+        "reviewer": "site-review-CkF9OTRmFijxyYoCeEY0aVhQWj3tvW9G2IjEvftqdvg",
+        "source_sha256": "d3d8f0b533af1bedd47cac8a306c7e978e510a70f7242022aa7507daa28d192d",
+        "target_digest": "eca55970bc42b3895e40b9c1bb77481047c6d31ed8434b710a5c8bc16042894b"
+      },
       "source": {
         "authors": [
           "Daniel Garcia"
@@ -34,7 +58,7 @@
         "revision": "d454d84c774e8235565e063c347a7f8603b08d72",
         "sha256": "d3d8f0b533af1bedd47cac8a306c7e978e510a70f7242022aa7507daa28d192d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eca55970bc42b3895e40b9c1bb77481047c6d31ed8434b710a5c8bc16042894b"
     }
   }

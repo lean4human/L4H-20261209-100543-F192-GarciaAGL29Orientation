@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $V=\\operatorname{AGL}(1,29)$ be the group of pairs $(x,y)$ with $x\\in(\\mathbb Z/29\\mathbb Z)^\\times$ and $y\\in\\mathbb Z/29\\mathbb Z$, with multiplication $(x,y)(z,w)=(xz,xw+y)$. For each $a\\in\\{3,8,10,11\\}$, set $t=(-1,0)$, $g=(a,1)$ and $r=g^{-1}$. The cubic base graph on $V$ has edges $\\{x,xs\\}$ for $s\\in\\{t,g,r\\}$.",
+      "id": "affine-base",
+      "lean_fragment": "private def garciaBase {p : ℕ} [Fact (Nat.Prime p)] (a : ℕ) : SimpleGraph (GarciaAffine p) :=\n  SimpleGraph.mulCayley (Set.range (garciaGenerator a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In $H_7$ the vertices are $u,v,w,a,b,c,d$ and the edges are $va,ab,bw,cv,wd,ac,cu,ud,db$. Build $H_{15}$ from two copies $A,B$ of $H_7$ and a new vertex $z$, adding exactly $v_Av_B$, $w_Az$ and $zw_B$. Its attachment vertices are $u=z$, $v=u_B$ and $w=u_A$.",
+      "id": "gadget",
+      "lean_fragment": "private def garciaH15Edges : List (ℕ × ℕ) :=\n  garciaH7Edges ++ garciaH7Edges.map (fun e => (e.1 + 7, e.2 + 7)) ++\n    [(1, 8), (2, 14), (14, 9)]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a multiplier $a$ in this set, together with a choice of incident edge type $\\sigma(x)\\in\\{t,g,r\\}$ at every base vertex $x$ and a bijection $\\tau_x:\\{t,g,r\\}\\to\\{u,v,w\\}$ at every $x$ satisfying $\\tau_x(\\sigma(x))=u$",
+      "id": "compatible-assignments",
+      "lean_fragment": "∃ a : ℕ, a ∈ ({3, 8, 10, 11} : Finset ℕ) ∧\n  ∃ sigma : GarciaAffine 29 → Fin 3, ∃ tau : GarciaAffine 29 → (Fin 3 ≃ Fin 3),\n    (∀ x, tau x (sigma x) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Replace each base vertex $x$ by a separate copy of $H_{15}$ with all its internal edges. For a base edge $\\{x,xs\\}$, join port $\\tau_x(s)$ in the copy at $x$ to port $\\tau_{xs}(s^{-1})$ in the copy at $xs$.",
+      "id": "replacement",
+      "lean_fragment": "SimpleGraph.fromRel (fun x y =>\n    (x.1 = y.1 ∧ garciaH15.Adj x.2 y.2) ∨\n    ((garciaBase a).Adj x.1 y.1 ∧ ∃ j : Fin 3,\n      y.1 = x.1 * garciaGenerator a j ∧ x.2 = garciaPort (tau x.1 j) ∧\n      y.2 = garciaPort (tau y.1 (garciaInverseType j)) ∧\n      x.1 = y.1 * garciaGenerator a (garciaInverseType j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that the $H_{15}$ replacement described below contains no simple cycle of length $64$?",
+      "id": "cycle-avoidance",
+      "lean_fragment": "∀ x : GarciaAffine 29 × Fin 15, ∀ w : (garciaReplacement a tau).Walk x x,\n      w.IsCycle → w.length ≠ 64",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d454d84c774e8235565e063c347a7f8603b08d72",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the order-812 orientation question precise on all four normalized girth-14 bases by quantifying over each vertex's port bijection and testing the resulting undirected replacement graph.",
+      "credit": "Daniel Garcia posed the order-812 orientation question in §5 of arXiv:2609.04686v1 and describes Exoo's H₁₅ gadget in §3. TrureTuring records the four normalized multipliers and credits its later refutation to ErdosGyarfasGarciaOrientation.result.",
+      "motivation": "Expanding an 812-vertex cubic base of girth 14 by H₁₅ would give a 12,180-vertex witness for the proposed bound on f(6) if the attachment assignment avoided simple 64-cycles.",
+      "statement": "Let $V=\\operatorname{AGL}(1,29)$ be the group of pairs $(x,y)$ with $x\\in(\\mathbb Z/29\\mathbb Z)^\\times$ and $y\\in\\mathbb Z/29\\mathbb Z$, with multiplication $(x,y)(z,w)=(xz,xw+y)$. For each $a\\in\\{3,8,10,11\\}$, set $t=(-1,0)$, $g=(a,1)$ and $r=g^{-1}$. The cubic base graph on $V$ has edges $\\{x,xs\\}$ for $s\\in\\{t,g,r\\}$.\n\nDoes there exist a multiplier $a$ in this set, together with a choice of incident edge type $\\sigma(x)\\in\\{t,g,r\\}$ at every base vertex $x$ and a bijection $\\tau_x:\\{t,g,r\\}\\to\\{u,v,w\\}$ at every $x$ satisfying $\\tau_x(\\sigma(x))=u$, such that the $H_{15}$ replacement described below contains no simple cycle of length $64$?",
+      "title": "Can Garcia’s AGL(1,29) orientations avoid 64-cycles in the H₁₅ replacement?"
+    },
+    "zh": {
+      "contribution": "目标把阶为 812 的定向问题落实到全部四个归一化基图，量化各基图顶点的端口双射，并在所得无向替换图中检验简单圈。",
+      "credit": "Daniel Garcia 在 arXiv:2609.04686v1 第 5 节提出阶为 812 的定向问题，并在第 3 节描述 Exoo 的 H₁₅ 构件。四个归一化乘子及后续否证声明 ErdosGyarfasGarciaOrientation.result 见 TrureTuring 固定题档。",
+      "motivation": "若在 812 顶点、围长为 14 的三正则基图上分配端口，使 H₁₅ 替换图没有简单 64 圈，所得 12,180 顶点图将给出论文所提议的 f(6) 上界。",
+      "statement": "令 $V=\\operatorname{AGL}(1,29)$ 为由二元组 $(x,y)$ 构成的仿射群，其中 $x\\in(\\mathbb Z/29\\mathbb Z)^\\times$、$y\\in\\mathbb Z/29\\mathbb Z$，乘法为 $(x,y)(z,w)=(xz,xw+y)$。对每个 $a\\in\\{3,8,10,11\\}$，令 $t=(-1,0)$、$g=(a,1)$、$r=g^{-1}$。以 $V$ 为顶点集的三正则基图包含所有形如 $\\{x,xs\\}$ 的边，其中 $s\\in\\{t,g,r\\}$。\n\n能否从这四个值中选取一个乘子 $a$，并在每个基图顶点 $x$ 选定一类关联边 $\\sigma(x)\\in\\{t,g,r\\}$ 及一个双射 $\\tau_x:\\{t,g,r\\}\\to\\{u,v,w\\}$，使得 $\\tau_x(\\sigma(x))=u$，且按下述规则构成的 $H_{15}$ 替换图没有长度为 $64$ 的简单圈？",
+      "title": "Garcia 的 AGL(1,29) 定向问题：H₁₅ 替换图能否避开 64 圈？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-100543-F192-GarciaAGL29Orientation",
+  "review_scope": {
+    "boundary_cases": "The involution type is self-inverse and generator types 1 and 2 exchange at the opposite endpoint. The graph is simple, the local labels for u, v, w are distinct, and closed walks count only when Walk.IsCycle holds.",
+    "correspondence": {
+      "conclusion": "There is one joint choice of multiplier and compatible assignments for which every simple cycle in the replacement has length different from 64.",
+      "correspondence": "The coordinates of the Lean semidirect product list the translation before the multiplier. Numbering edge types t, g, g⁻¹ by 0, 1, 2 and ports u, v, w by 0, 1, 2 sends each manuscript quantifier and graph operation to its Lean counterpart.",
+      "definitions": "The Lean target uses the affine semidirect product over ZMod 29, the three right generator types, the literal 15-vertex gadget and reverse edge types at the far endpoint of each base edge.",
+      "hypotheses": "The multiplier belongs to {3, 8, 10, 11}. Each base vertex independently chooses an incident edge type and a port permutation sending that type to the distinguished port u.",
+      "reviewer": "site-review-CkF9OTRmFijxyYoCeEY0aVhQWj3tvW9G2IjEvftqdvg",
+      "scope": "This is Garcia's normalized p = 29 orientation instance. The four bases are the full girth-14 family of the stated generating type at p = 29. The general conjecture and the p = 31 and p = 37 orientation instances are separate problems.",
+      "source_statement": "The frozen manuscript asks whether one of four normalized order-812 bases has a compatible H₁₅ replacement containing no simple 64-cycle. Garcia identifies the order-812 instance at the end of §5 and explicitly leaves it open."
+    },
+    "dependencies": "The source definitions are given by arXiv:2609.04686v1, §3 Definition 3.1 and the construction on p. 4, with the orientation instance in §5, p. 7. Target.lean imports Mathlib and defines the target without an upstream refutation dependency.",
+    "domains": "The base has 29 translations and 28 units. At each base vertex the incident types and port labels each have three elements. Replacement vertices are pairs of a base vertex and one of 15 gadget labels.",
+    "nonvacuity": "The four-element multiplier set contains 3. Every base vertex admits sigma equal to zero and tau equal to the identity, so compatibility itself has a witness before the cycle condition is imposed.",
+    "preparer": "site-publication-d454d84c774e8235565e063c347a7f8603b08d72",
+    "reviewer": "site-review-CkF9OTRmFijxyYoCeEY0aVhQWj3tvW9G2IjEvftqdvg",
+    "source_sha256": "d3d8f0b533af1bedd47cac8a306c7e978e510a70f7242022aa7507daa28d192d",
+    "target_digest": "eca55970bc42b3895e40b9c1bb77481047c6d31ed8434b710a5c8bc16042894b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Garcia"
+    ],
+    "locator": "§5, p. 7, final paragraph (the order-812 AGL(1,29) instance; “We leave them open”). See §3, p. 4, Definition 3.1 and the H₁₅ construction.",
+    "path": "README.md",
+    "prior_credit": "Garcia described the H₁₅ replacement, derived the counting obstruction in Lemma 5.2 and reported that the order-812 instance passes that test. TrureTuring’s ErdosGyarfasGarciaOrientation.result refutes the existence assertion for the four explicit normalized multipliers. Two families of translated 14-cycles force a simple 64-cycle for every compatible port assignment.",
+    "revision": "d454d84c774e8235565e063c347a7f8603b08d72",
+    "sha256": "d3d8f0b533af1bedd47cac8a306c7e978e510a70f7242022aa7507daa28d192d"
+  },
+  "source_digest": "d3d8f0b533af1bedd47cac8a306c7e978e510a70f7242022aa7507daa28d192d",
+  "sources": {
+    "README.md": {
+      "sha256": "d3d8f0b533af1bedd47cac8a306c7e978e510a70f7242022aa7507daa28d192d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nThe affine group and replacement graph definitions are adapted from\nErdosGyarfasGarciaOrientationBase.lean in TrureTuring (Apache-2.0).\nSource revision: 535a61d9363636db5c5fc9d172ae6101e76f057a.\n-/\n\nprivate def garciaScalarAut {p : ℕ} (x : (ZMod p)ˣ) : MulAut (Multiplicative (ZMod p)) :=\n  (show ZMod p ≃+ ZMod p from\n    { toFun := fun y => (x : ZMod p) * y\n      invFun := fun y => (↑x⁻¹ : ZMod p) * y\n      left_inv := by intro y; simp [-ZMod.inv_coe_unit]\n      right_inv := by intro y; simp [-ZMod.inv_coe_unit]\n      map_add' := by intro y z; exact mul_add _ _ _ }).toMultiplicative\n\nprivate def garciaScalarAction {p : ℕ} : (ZMod p)ˣ →* MulAut (Multiplicative (ZMod p)) where\n  toFun := garciaScalarAut\n  map_one' := by ext y; simp [-ZMod.inv_coe_unit, garciaScalarAut]\n  map_mul' := by intro x z; ext y; simp [-ZMod.inv_coe_unit, garciaScalarAut, mul_assoc]\n\nprivate abbrev GarciaAffine (p : ℕ) :=\n  SemidirectProduct (Multiplicative (ZMod p)) ((ZMod p)ˣ) garciaScalarAction\n\nprivate instance : Fact (Nat.Prime 29) := ⟨by decide⟩\n\nprivate def garciaMultiplier (p : ℕ) [Fact (Nat.Prime p)] (a : ℕ) : (ZMod p)ˣ :=\n  if h : (a : ZMod p) ≠ 0 then Units.mk0 (a : ZMod p) h else 1\n\n/- The three incident edge types 0, 1, 2 represent t, g, g⁻¹. -/\nprivate def garciaGenerator {p : ℕ} [Fact (Nat.Prime p)] (a : ℕ) (j : Fin 3) :\n    GarciaAffine p :=\n  if j = 0 then ⟨Multiplicative.ofAdd 0, -1⟩\n  else if j = 1 then ⟨Multiplicative.ofAdd 1, garciaMultiplier p a⟩\n  else (⟨Multiplicative.ofAdd 1, garciaMultiplier p a⟩ : GarciaAffine p)⁻¹\n\nprivate def garciaInverseType (j : Fin 3) : Fin 3 :=\n  if j = 0 then 0 else if j = 1 then 2 else 1\n\n/- Number the vertices u, v, w, a, b, c, d of H₇ from 0 to 6. -/\nprivate def garciaH7Edges : List (ℕ × ℕ) :=\n  [(1, 3), (3, 4), (4, 2), (5, 1), (2, 6), (3, 5), (5, 0), (0, 6), (6, 4)]\n\nprivate def garciaH15Edges : List (ℕ × ℕ) :=\n  garciaH7Edges ++ garciaH7Edges.map (fun e => (e.1 + 7, e.2 + 7)) ++\n    [(1, 8), (2, 14), (14, 9)]\n\nprivate def garciaH15Adj (x y : Fin 15) : Prop :=\n  (x.val, y.val) ∈ garciaH15Edges ∨ (y.val, x.val) ∈ garciaH15Edges\n\nprivate instance : DecidableRel garciaH15Adj := by\n  intro x y\n  unfold garciaH15Adj\n  infer_instance\n\nprivate def garciaH15 : SimpleGraph (Fin 15) where\n  Adj := garciaH15Adj\n  symm := ⟨fun _ _ h => h.symm⟩\n  loopless := ⟨by decide⟩\n\n/- Ports 0, 1, 2 are u = z, v = u_B, w = u_A. -/\nprivate def garciaPort (j : Fin 3) : Fin 15 :=\n  if j = 0 then 14 else if j = 1 then 7 else 0\n\nprivate def garciaBase {p : ℕ} [Fact (Nat.Prime p)] (a : ℕ) : SimpleGraph (GarciaAffine p) :=\n  SimpleGraph.mulCayley (Set.range (garciaGenerator a))\n\nprivate def garciaReplacement {p : ℕ} [Fact (Nat.Prime p)] (a : ℕ)\n    (tau : GarciaAffine p → (Fin 3 ≃ Fin 3)) : SimpleGraph (GarciaAffine p × Fin 15) :=\n  SimpleGraph.fromRel (fun x y =>\n    (x.1 = y.1 ∧ garciaH15.Adj x.2 y.2) ∨\n    ((garciaBase a).Adj x.1 y.1 ∧ ∃ j : Fin 3,\n      y.1 = x.1 * garciaGenerator a j ∧ x.2 = garciaPort (tau x.1 j) ∧\n      y.2 = garciaPort (tau y.1 (garciaInverseType j)) ∧\n      x.1 = y.1 * garciaGenerator a (garciaInverseType j)))\n\n/-- Some compatible attachment assignment on one of the four normalized bases avoids\nall simple cycles of length 64 in the H₁₅ replacement. -/\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ, a ∈ ({3, 8, 10, 11} : Finset ℕ) ∧\n  ∃ sigma : GarciaAffine 29 → Fin 3, ∃ tau : GarciaAffine 29 → (Fin 3 ≃ Fin 3),\n    (∀ x, tau x (sigma x) = 0) ∧\n    ∀ x : GarciaAffine 29 × Fin 15, ∀ w : (garciaReplacement a tau).Walk x x,\n      w.IsCycle → w.length ≠ 64\n",
+    "state": "preparing",
+    "target_digest": "eca55970bc42b3895e40b9c1bb77481047c6d31ed8434b710a5c8bc16042894b"
+  },
+  "target_id": "proposition"
+}
